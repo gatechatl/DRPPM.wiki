@@ -1,6 +1,6 @@
 Introduction to DRPPM
 
-As the biotechnology field continues to innovate itself, we now have numerous high throughput method for profiling a single sample. Before tackling the scientific question, we need to generate the pipeline and QC methods to ensure the integrity and quality of the result. To balance my time working on standardized pipeline and analysis, I've generated a comprehensive suite "DRPPM" which stands for DNA/RNA/Protein/Post-translation/Metabolites. The jar package is a conglomeration of programs I developed for my work at St Jude.
+As the biotechnology field continues to innovate itself, various high throughput method are now available to capture the state of a sample at different molecular resolution. In order to make this high throughput data useful, extensive pre-processing via pipeline and QC are necessary to ensure the integrity and quality of the post-processed results. To balance my time working on standardized pipeline and analysis, I've generated a comprehensive suite "DRPPM" which stands for DNA/RNA/Protein/Post-translation/Metabolites. The jar package is a conglomeration of programs I developed for my work at St Jude.
 
 Examples of publication that I've used this package to publish include:
 
