@@ -8,5 +8,4 @@ Examples of work that uses this package include:
 
 2. KM Joo JH, Wang B et al. The Noncanonical Role of ULK/ATG1 in ER-to-Golgi Trafficking Is Essential for Cellular Homeostasis. Mol Cell 62 (4), 491-506.
 
-(Other soon to publish)
 
