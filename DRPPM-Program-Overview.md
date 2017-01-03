@@ -1,6 +1,8 @@
 # DRPPM Program Overview
+The entire package contains a conglomerate of executable programs used for processing data.
 
-general
+## general
+General features
 
 mathtools
 
