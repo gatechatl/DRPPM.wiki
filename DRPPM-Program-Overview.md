@@ -5,7 +5,7 @@ The entire package contains a conglomerate of executable programs used for proce
 General features used for performing rudimentary processing of text files.
 
 ### gtf package
-   Performs file preprocessing and processing of gtf files.
+: Performs file preprocessing and processing of gtf files.
 
 ### report 
 To finalize the generation of reports. Convert files into excel or word documents.
