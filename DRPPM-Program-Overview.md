@@ -17,13 +17,34 @@ Software algorithms used for modeling
 Tool box of miscellaneous
 
 ## mathtools package
-Mathmatical package 
+Mathematical package used for performing calculation. 
+
 ### statistical
+Statistics programs
+
+### differential gene expression
+Differential gene expression
 
 ## pipeline
-Pipeline used 
+Assist the user in generating all the scripts necessary for data preprocessing.
 
 ## stjude
-St Jude specific 
+St Jude specific projects such as data processing or soft link generation.
 
-## functionalStudy
+## functional.study
+List of programs to perform functional study at the molecular level.
+
+### network
+Network tools
+
+### integration
+
+### protein
+
+### genomics
+
+
+
+
+
+
