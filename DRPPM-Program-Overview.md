@@ -28,6 +28,14 @@ Differential gene expression
 ## pipeline
 Assist the user in generating all the scripts necessary for data preprocessing.
 
+### sequence.analysis
+
+### nextgenerationsequencing
+
+### massspectrometry
+
+### protein.analysis
+
 ## stjude
 St Jude specific projects such as data processing or soft link generation.
 
