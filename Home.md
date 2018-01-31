@@ -1,6 +1,6 @@
 Introduction to DRPPM
 
-As the biotechnology field continues to innovate itself, various high throughput method are now available to capture the state of a sample at different molecular resolution. In order to make this high throughput data useful, extensive pre-processing via pipeline and QC are necessary to ensure the integrity and quality of the post-processed results. To balance my time working on standardized pipeline and analysis, I've generated a comprehensive suite "DRPPM" which stands for DNA/RNA/Protein/Post-translation/Metabolites. The jar package is a conglomeration of programs I developed for my work at St Jude.
+High throughput methods are essential for examining the cellular state and mechanism of different diseases. In order to make use of different high throughput datasets, proper data pre-processing and QC are essential to uphold the scientific interpretation. Here I present DRPPM, a bioinformatic workflow library for analyzing DNA/RNA/Protein/Post-translation/Metabolites. 
 
 Example publication that utilizes DRPPM includes:
 
