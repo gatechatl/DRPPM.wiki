@@ -1,5 +1,5 @@
 # Introduction to DRPPM
-DRPPM is a library collection of scripts for analyzing DNA/RNA/Protein/Post-translation/Metabolites. The design of this program is primarily to document the series of steps streamlined for performing the analysis and figure generation.
+DRPPM is a library collection of scripts for analyzing DNA/RNA/Protein/Post-translation/Metabolites. The purpose of the program is primarily used to document the steps applied in the analysis and figure generation related to my publication. Some of the pipeline has been repurposed by other individuals for other pipelines.
 
 Example publication that utilizes DRPPM includes:
 
