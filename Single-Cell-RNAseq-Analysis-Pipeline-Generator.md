@@ -5,8 +5,9 @@ Pipeline for single cell RNAseq analysis. The pipeline utilizes pipeline from Se
 ## Installation
 Goto DRPPM installation instructions.
 
-# Cell Ranger processing example (For St Jude Users)
-For St Jude Users.
+# Cell Ranger Example 
+Step0 pre-processing the raw sequencing reads (St. Jude Users)
+
 '''
 bsub -P CBGL -q pcgp -J Demuxv -n 9 -R 'rusage[mem=5000]' -R span[hosts=1] cellranger mkfastq --run=/research/dept/cmpb/genomicsLab/runs/170809_K00202_0144_AHKG2NBBXX --samplesheet=/research/dept/cmpb/genomicsLab/runs/170809_K00202_0144_AHKG2NBBXX/SampleSheet.csv --localcores=9 --localmem=36
 
