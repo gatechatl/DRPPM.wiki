@@ -11,6 +11,7 @@ bsub -P CBGL -q pcgp -J Demuxv -n 9 -R 'rusage[mem=5000]' -R span[hosts=1] cellr
 
 bsub -P CBGL -q pcgp -J RHB1 -n 9 -R 'rusage[mem=5000]' -R span[hosts=1] cellranger count --id=RHB_i --transcriptome=/research/rgs01/reference/public/10XGenomics/cellranger/1.2.0/refdata-cellranger-hg19_and_mm10-1.2.0 --fastqs=/research/dept/cmpb/genomicsLab/runs/170809_K00202_0144_AHKG2NBBXX/HKG2NBBXX/outs/fastq_path --sample=RHB_i --indices=SI-GA-A10 --cells=6000 --localcores=9 --localmem=36
 ```
+If you processed your data from raw fastq, the skip to step 3.
 
 Download GSE98638 from [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98638)
 
@@ -40,10 +41,17 @@ drppm -MergeGeneName GSE98638_HCC.TCell.S5063.count_filt1col.txt MAX GSE98638_HC
 # [outputFile]: the output matrix file
 drppm -RemoveZeroCountGenes GSE98638_HCC.TCell.S5063.count_filt1col_max.txt 1 GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt
 ```
-Step2 Generate the cell ranger matrix.
+Step2 Generate the cell ranger matrix. (Run this if you
 ``` step2_create_cell_ranger_matrix_folder.sh
+# Generate the cell ranger output folder
 mkdir CellRangerFolder
-# 
+
+# Convert any matrix into a cell ranger output folder 
+# drppm -ConvertMatrix2CellRangerExpressionOutputNoGTFNoManip [inputFileMatrix] [outputGeneFile] [outputSampleFile] [outputMatrixFile]
+# [inputFileMatrix] 
+# [outputGeneFile] 
+# [outputSampleFile] 
+# [outputMatrixFile]
 drppm -ConvertMatrix2CellRangerExpressionOutputNoGTFNoManip GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt CellRangerFolder/genes.tsv CellRangerFolder/barcodes.tsv CellRangerFolder/matrix.mtx
 ```
 
