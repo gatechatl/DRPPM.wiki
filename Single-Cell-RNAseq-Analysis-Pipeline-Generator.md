@@ -16,7 +16,7 @@ Download GSE98638 from [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc
 
 
 ## Example pipeline
-Step1 Pre-process the downloaded matrix
+Step1 Reformat the downloaded matrix
 ``` step1_filter_first_column.sh
 # Remove the first column from the matrix
 # drppm -RemoveColumnsFromMatrix [inputFile] [col number ex: 0] [outputFile]
