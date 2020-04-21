@@ -67,9 +67,12 @@ drppm -ConvertMatrix2CellRangerExpressionOutputNoGTFNoManip GSE98638_HCC.TCell.S
 ```
 Step 3 Generate the Seurat Script
 ```
-# Generate the Seurat Script based on 
+# Generate the Seurat Script based on Seurat_3.1.1
 drppm -RunSeuratAnalysisFromCellRanger CellRangerFolder/ 2017_Cell_Liver 2017_Cell_Liver_Seurat human false 1 20000 > 2017_Cell_Liver_Seurat.r
 ```
+https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat.r
+```
+
 ## Key outputs from Seurat
 
 ## Post process the Seurat Result
