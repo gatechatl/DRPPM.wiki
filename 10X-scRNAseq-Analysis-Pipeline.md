@@ -119,3 +119,5 @@ drppm -RemoveQuotations 2017_Cell_Liver_CellsIdentity_Res0.6_Per20.txt 2017_Cell
 drppm -RemoveQuotations 2017_Cell_Liver_TSNE_Res0.6_Per20.txt 2017_Cell_Liver_TSNE_Res0.6_Per20_quotation.txt
 ```
 
+## For additional QC information
+https://f1000research.com/articles/5-2122
