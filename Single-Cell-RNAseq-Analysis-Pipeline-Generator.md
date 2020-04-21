@@ -5,11 +5,19 @@ Pipeline for single cell RNAseq analysis. The pipeline utilizes pipeline from Se
 ## Installation
 Goto DRPPM installation instructions.
 
+# Cell Ranger processing example (For St Jude Users)
+For St Jude Users.
+'''
+bsub -P CBGL -q pcgp -J Demuxv -n 9 -R 'rusage[mem=5000]' -R span[hosts=1] cellranger mkfastq --run=/research/dept/cmpb/genomicsLab/runs/170809_K00202_0144_AHKG2NBBXX --samplesheet=/research/dept/cmpb/genomicsLab/runs/170809_K00202_0144_AHKG2NBBXX/SampleSheet.csv --localcores=9 --localmem=36
+
+bsub -P CBGL -q pcgp -J RHB1 -n 9 -R 'rusage[mem=5000]' -R span[hosts=1] cellranger count --id=RHB_i --transcriptome=/research/rgs01/reference/public/10XGenomics/cellranger/1.2.0/refdata-cellranger-hg19_and_mm10-1.2.0 --fastqs=/research/dept/cmpb/genomicsLab/runs/170809_K00202_0144_AHKG2NBBXX/HKG2NBBXX/outs/fastq_path --sample=RHB_i --indices=SI-GA-A10 --cells=6000 --localcores=9 --localmem=36
+'''
+
 Download GSE98638 from [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98638)
 
 
 # Example pipeline
-Step1 Pre processing the files
+Step1 Pre-process the downloaded matrix
 ``` step1_filter_first_column.sh
 # Remove the first column from the matrix
 drppm -RemoveColumnsFromMatrix GSE98638_HCC.TCell.S5063.count.txt 0 GSE98638_HCC.TCell.S5063.count_filt1col.txt
@@ -18,5 +26,5 @@ drppm -MergeGeneName GSE98638_HCC.TCell.S5063.count_filt1col.txt MAX GSE98638_HC
 
 drppm -RemoveZeroCountGenes GSE98638_HCC.TCell.S5063.count_filt1col_max.txt 1 GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt
 ```
-# Hello
+Step2 
 
