@@ -3,7 +3,7 @@ Pipeline for single cell RNAseq analysis. The pipeline utilizes pipeline from Se
 ## Installation
 Goto DRPPM installation instructions.
 
-# Cell Ranger Example 
+## Cell Ranger Example 
 Step0 pre-processing the raw sequencing reads (St. Jude Users)
 
 ```
@@ -15,7 +15,7 @@ bsub -P CBGL -q pcgp -J RHB1 -n 9 -R 'rusage[mem=5000]' -R span[hosts=1] cellran
 Download GSE98638 from [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98638)
 
 
-# Example pipeline
+## Example pipeline
 Step1 Pre-process the downloaded matrix
 ``` step1_filter_first_column.sh
 # Remove the first column from the matrix
@@ -33,12 +33,17 @@ drppm -RemoveColumnsFromMatrix GSE98638_HCC.TCell.S5063.count.txt 0 GSE98638_HCC
 # Quotation Option. selection "true" or "false". The gene symbols could be in quotations or no quotations.
 drppm -MergeGeneName GSE98638_HCC.TCell.S5063.count_filt1col.txt MAX GSE98638_HCC.TCell.S5063.count_filt1col_max.txt
 
-# drppm -RemoveZeroCountGenes [inputFile] [percentage_zero_cutoff] [outputFile]
+# Remove any gene rows with zero counts
+# drppm -RemoveZeroCountGenes [inputFile] [proportion with zero cutoff: 0.0 to 1.0] [outputFile]
+# inputFile: the input matrix file.
+# cutoff: the proportion of samples with the zero. If you want to remove rows with zero across all samples then set to 1.0. If you want to remove row with zeros across 25% of the samples then set to 0.25.
+# outputFile: the output matrix file
 drppm -RemoveZeroCountGenes GSE98638_HCC.TCell.S5063.count_filt1col_max.txt 1 GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt
 ```
 Step2 Generate the cell ranger matrix.
 ``` step2_create_cell_ranger_matrix_folder.sh
 mkdir CellRangerFolder
+# 
 drppm -ConvertMatrix2CellRangerExpressionOutputNoGTFNoManip GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt CellRangerFolder/genes.tsv CellRangerFolder/barcodes.tsv CellRangerFolder/matrix.mtx
 ```
 
