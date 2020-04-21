@@ -68,6 +68,14 @@ drppm -ConvertMatrix2CellRangerExpressionOutputNoGTFNoManip GSE98638_HCC.TCell.S
 Step 3 Generate the Seurat Script
 ```
 # Generate the Seurat Script based on Seurat_3.1.1
+# drppm -RunSeuratAnalysisFromCellRanger [folderPath] [prefix] [outputFolder] [organism: human or mouse] [cutoff_filter: true or false] [min gene per cell] [max gene per cell]
+[folderPath]:
+[prefix]:
+[outputFolder]:
+[organism: human or mouse]:
+[cutoff_filter true or false]:
+[min gene per cell]:
+[max gene per cell]:
 drppm -RunSeuratAnalysisFromCellRanger CellRangerFolder/ 2017_Cell_Liver 2017_Cell_Liver_Seurat human false 1 20000 > 2017_Cell_Liver_Seurat.r
 ```
 ## Example R script
@@ -98,6 +106,16 @@ https://github.com/gatechatl/DRPPM_Example_Input_Output/tree/master/10X-scRNAseq
 
 [TSNE Resolution 0.5; Perplexity 100](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/8_2017_Cell_Liver_TSNEPlot_Res0.5_Per100.pdf)
 
-## Post process the Seurat Result
+## Post processing of the Seurat result
+* Input File
+https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing_Res0.6_Per20/2017_Cell_Liver_TSNE_Res0.6_Per20.txt
 
+Step 1 reformat the matrix (step1_clean_quotations.sh)
+```
+# Remove the quotation from the matrix.
+# drppm -RemoveQuotations [inputFile] [outputFile]
+
+drppm -RemoveQuotations 2017_Cell_Liver_CellsIdentity_Res0.6_Per20.txt 2017_Cell_Liver_CellsIdentity_Res0.6_Per20_CellsIdentity_quotations.txt
+drppm -RemoveQuotations 2017_Cell_Liver_TSNE_Res0.6_Per20.txt 2017_Cell_Liver_TSNE_Res0.6_Per20_quotation.txt
+```
 
