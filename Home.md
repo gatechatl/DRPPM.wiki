@@ -1,5 +1,5 @@
 # Introduction to DRPPM
-DRPPM is a library collection of scripts for analyzing DNA/RNA/Protein/Post-translational Modifications. The purpose of the program is primarily used to document the steps applied in the analysis and figure generation related to my publication. Some of the pipeline has been repurposed by other individuals for other pipelines.
+DRPPM is a library collection of scripts for analyzing DNA/RNA/Protein/Post-translational Modifications. This is a six year accumulation of programs for all my projects. The project arisen out of convenience for me to keep track of my projects while ensuring reproducible analyses. Many of the pipelines are likely able to stand-alone. Examples of the input and outputs could be found [here](https://github.com/gatechatl/DRPPM_Example_Input_Output)
 
 # Installation
 To get started with DRPPM https://github.com/gatechatl/DRPPM/wiki/Installation
