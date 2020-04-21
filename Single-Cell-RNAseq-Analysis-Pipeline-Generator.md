@@ -20,24 +20,24 @@ Step1 Pre-process the downloaded matrix
 ``` step1_filter_first_column.sh
 # Remove the first column from the matrix
 # drppm -RemoveColumnsFromMatrix [inputFile] [col number ex: 0] [outputFile]
-# inputFile: the input matrix file.
-# col number: The column number to remove from the matrix. Counting begins with 0, which represent the first column from the left.
-# outputFile: the output matrix file
+# [inputFile]: the input matrix file.
+# [col number]: The column number to remove from the matrix. Counting begins with 0, which represent the first column from the left.
+# [outputFile]: the output matrix file
 drppm -RemoveColumnsFromMatrix GSE98638_HCC.TCell.S5063.count.txt 0 GSE98638_HCC.TCell.S5063.count_filt1col.txt
 
 # Merge the gene name if there are duplicated gene symbols
 # drppm -MergeGeneName [InputFile] [Merge options: MEDIAN/AVERAGE/MAX][OutputFile] [boolean: true/false quotation or no quoatation]
-# inputFile: the input matrix file.
+# [inputFile]: the input matrix file.
 # Merge options: If duplicates exist, merge symbol by taking the MEDIAN, AVERAGE, or MAX.
-# outputFile: the output matrix file
-# Quotation Option. selection "true" or "false". The gene symbols could be in quotations or no quotations.
+# [outputFile]: the output matrix file
+# [Quotation Boolean Option]. selection "true" or "false". The gene symbols could be in quotations or no quotations.
 drppm -MergeGeneName GSE98638_HCC.TCell.S5063.count_filt1col.txt MAX GSE98638_HCC.TCell.S5063.count_filt1col_max.txt
 
 # Remove any gene rows with zero counts
 # drppm -RemoveZeroCountGenes [inputFile] [proportion with zero cutoff: 0.0 to 1.0] [outputFile]
-# inputFile: the input matrix file.
-# cutoff: the proportion of samples with the zero. If you want to remove rows with zero across all samples then set to 1.0. If you want to remove row with zeros across 25% of the samples then set to 0.25.
-# outputFile: the output matrix file
+# [inputFile]: the input matrix file.
+# [cutoff]: the proportion of samples with the zero. If you want to remove rows with zero across all samples then set to 1.0. If you want to remove row with zeros across 25% of the samples then set to 0.25.
+# [outputFile]: the output matrix file
 drppm -RemoveZeroCountGenes GSE98638_HCC.TCell.S5063.count_filt1col_max.txt 1 GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt
 ```
 Step2 Generate the cell ranger matrix.
