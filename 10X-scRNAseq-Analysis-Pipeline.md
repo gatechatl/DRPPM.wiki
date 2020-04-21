@@ -69,13 +69,13 @@ Step 3 Generate the Seurat Script
 ```
 # Generate the Seurat Script based on Seurat_3.1.1
 # drppm -RunSeuratAnalysisFromCellRanger [folderPath] [prefix] [outputFolder] [organism: human or mouse] [cutoff_filter: true or false] [min gene per cell] [max gene per cell]
-[folderPath]:
-[prefix]:
-[outputFolder]:
-[organism: human or mouse]:
-[cutoff_filter true or false]:
-[min gene per cell]:
-[max gene per cell]:
+# [folderPath]: input folder path of the CellRangerFolder created in step2 or by Cell Ranger.
+# [prefix]: prefix name that will be used for the output files
+# [outputFolder]: define the output folder where all the output will be generated.
+# [organism: human or mouse]: place holder parameter... put human or mouse.
+# [cutoff_filter true or false]: place holder parameter... was used for performing additional filtering
+# [min gene per cell]: place holder parameter... will be used to define the minimum number of genes to filter the cell.
+# [max gene per cell]: place holder parameter... will be used to define the maximum number of genes to filter the cell.
 drppm -RunSeuratAnalysisFromCellRanger CellRangerFolder/ 2017_Cell_Liver 2017_Cell_Liver_Seurat human false 1 20000 > 2017_Cell_Liver_Seurat.r
 ```
 ## Example R script
