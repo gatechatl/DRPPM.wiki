@@ -8,3 +8,6 @@ Certain R script require additional libraries... Need to update this...
 
 ## Download an executable Jar pacakge
 * https://github.com/gatechatl/DRPPM/blob/master/export/DRPPM_20190829_newmachine.jar
+
+## For St Jude Users
+```export PATH=$PATH:/rgs01/resgen/dev/wc/tshaw/DRPPM/```
