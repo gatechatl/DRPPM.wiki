@@ -21,12 +21,23 @@ Download GSE98638 from [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc
 Step1 Pre-process the downloaded matrix
 ``` step1_filter_first_column.sh
 # Remove the first column from the matrix
-# drppm -RemoveColumnsFromMatrix [inputFile] [column number count begins with 0: 1,2 ] [outputFile]
+# drppm -RemoveColumnsFromMatrix [inputFile] [col number ex: 0] [outputFile]
+# inputFile: the input matrix file.
+# Column number to remove. Counting begins with 0. 0 represent the first column counted from the left.
+# outputFile: the output matrix file
 drppm -RemoveColumnsFromMatrix GSE98638_HCC.TCell.S5063.count.txt 0 GSE98638_HCC.TCell.S5063.count_filt1col.txt
 
+# drppm -MergeGeneName [InputFile] [MEDIAN/AVERAGE/MAX][OutputFile] [boolean: true/false quotation or no quoatation]
 drppm -MergeGeneName GSE98638_HCC.TCell.S5063.count_filt1col.txt MAX GSE98638_HCC.TCell.S5063.count_filt1col_max.txt
 
+# drppm -RemoveZeroCountGenes [inputFile] [percentage_zero_cutoff] [outputFile]
 drppm -RemoveZeroCountGenes GSE98638_HCC.TCell.S5063.count_filt1col_max.txt 1 GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt
 ```
-Step2 
+Step2 Generate the cell ranger matrix.
+``` step2_create_cell_ranger_matrix_folder.sh
+mkdir CellRangerFolder
+drppm -ConvertMatrix2CellRangerExpressionOutputNoGTFNoManip GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt CellRangerFolder/genes.tsv CellRangerFolder/barcodes.tsv CellRangerFolder/matrix.mtx
+```
+
+
 
