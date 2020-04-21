@@ -7,4 +7,4 @@
 Certain R script require additional libraries... Need to update this...
 
 ## Download an executable Jar pacakge
-* [jar package] (https://github.com/gatechatl/DRPPM/blob/master/export/DRPPM_20190829_newmachine.jar)
+* https://github.com/gatechatl/DRPPM/blob/master/export/DRPPM_20190829_newmachine.jar
