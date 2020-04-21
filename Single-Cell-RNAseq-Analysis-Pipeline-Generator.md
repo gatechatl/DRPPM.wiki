@@ -26,7 +26,7 @@ If you processed your data from raw fastq, then skip to step 3.
 Download GSE98638 from [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE98638)
 
 
-## Example pipeline
+## Generate the Seurat Script
 Step1 Reformat the downloaded matrix
 ``` step1_filter_first_column.sh
 # Remove the first column from the matrix
@@ -70,6 +70,8 @@ Step 3 Generate the Seurat Script
 # Generate the Seurat Script based on 
 drppm -RunSeuratAnalysisFromCellRanger CellRangerFolder/ 2017_Cell_Liver 2017_Cell_Liver_Seurat human false 1 20000 > 2017_Cell_Liver_Seurat.r
 ```
+## Key output files from Seurat
 
+## Post process the Seurat Result
 
 
