@@ -3,6 +3,16 @@ Pipeline for single cell RNAseq analysis. The pipeline utilizes pipeline from Se
 ## Installation
 Goto DRPPM installation instructions.
 
+## Pre-requisite for St Jude Users
+```
+## Load R version 3.5.1 
+module load module load R/3.5.1
+## This version of R contains Seurat version number
+## Seurat_3.1.1
+```
+## This pipeline was based on Seurat v3.1.1
+https://github.com/satijalab/seurat/releases
+
 ## Cell Ranger Example 
 Step0 pre-processing the raw sequencing reads (St. Jude Users)
 
@@ -55,7 +65,11 @@ mkdir CellRangerFolder
 drppm -ConvertMatrix2CellRangerExpressionOutputNoGTFNoManip GSE98638_HCC.TCell.S5063.count_filt1col_max_zero.txt CellRangerFolder/genes.tsv CellRangerFolder/barcodes.tsv CellRangerFolder/matrix.mtx
 
 ```
-Step 3
+Step 3 Generate the Seurat Script
+```
+# Generate the Seurat Script based on 
+drppm -RunSeuratAnalysisFromCellRanger CellRangerFolder/ 2017_Cell_Liver 2017_Cell_Liver_Seurat human false 1 20000 > 2017_Cell_Liver_Seurat.r
+```
 
 
 
