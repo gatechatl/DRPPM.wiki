@@ -77,15 +77,19 @@ https://github.com/gatechatl/DRPPM_Example_Input_Output/tree/master/10X-scRNAseq
 
 ## Key outputs from Seurat
 * Histogram of the Expression Matrix
+
 [Histogram before normalization](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/2_2017_Cell_Liver_Single.Data0_Histogram_Expr_Sum_per_Cell.pdf)
 
 * Histogram after normalization
+
 [Histogram after normalization](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/5_2017_Cell_Liver_Total_Expr_After_Norm.pdf)
 
 * PCA plot
+
 [PCA Plot](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/6_2017_Cell_Liver_PCAPlot.pdf)
 
 * TSNE Plot of different Resolution and Perplexity were generated
+
 [TSNE Resolution 0.1; Perplexity 10](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/8_2017_Cell_Liver_TSNEPlot_Res0.1_Per10.pdf)
 
 [TSNE Resolution 0.2; Perplexity 20](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/8_2017_Cell_Liver_TSNEPlot_Res0.2_Per20.pdf)
