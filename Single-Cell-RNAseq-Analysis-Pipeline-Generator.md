@@ -9,7 +9,9 @@ Download GSE98638 from [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc
 
 
 # Example pipeline
-```drppm -RemoveColumnsFromMatrix GSE98638_HCC.TCell.S5063.count.txt 0 GSE98638_HCC.TCell.S5063.count_filt1col.txt
+``` step1_filter_first_column.sh
+# Remove the first column from the matrix
+drppm -RemoveColumnsFromMatrix GSE98638_HCC.TCell.S5063.count.txt 0 GSE98638_HCC.TCell.S5063.count_filt1col.txt
 
 drppm -MergeGeneName GSE98638_HCC.TCell.S5063.count_filt1col.txt MAX GSE98638_HCC.TCell.S5063.count_filt1col_max.txt
 
