@@ -1,7 +1,7 @@
 Pipeline for single cell RNAseq analysis. The pipeline utilizes pipeline from Seurat to perform the TSNE and hierarchical clustering and to get up-regulated genes in each cluster. Post-processing is then performed using DRPPM generated scripts to generate an interactive HTML. 
 
 ## Installation
-Goto DRPPM installation instructions.
+https://github.com/gatechatl/DRPPM/wiki/Installation
 
 ## Pre-requisite for St Jude Users
 ```
