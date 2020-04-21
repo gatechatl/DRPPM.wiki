@@ -23,11 +23,16 @@ Step1 Pre-process the downloaded matrix
 # Remove the first column from the matrix
 # drppm -RemoveColumnsFromMatrix [inputFile] [col number ex: 0] [outputFile]
 # inputFile: the input matrix file.
-# Column number to remove. Counting begins with 0. 0 represent the first column counted from the left.
+# col number: The column number to remove from the matrix. Counting begins with 0, which represent the first column from the left.
 # outputFile: the output matrix file
 drppm -RemoveColumnsFromMatrix GSE98638_HCC.TCell.S5063.count.txt 0 GSE98638_HCC.TCell.S5063.count_filt1col.txt
 
-# drppm -MergeGeneName [InputFile] [MEDIAN/AVERAGE/MAX][OutputFile] [boolean: true/false quotation or no quoatation]
+# Merge the gene name if there are duplicated gene symbols
+# drppm -MergeGeneName [InputFile] [Merge options: MEDIAN/AVERAGE/MAX][OutputFile] [boolean: true/false quotation or no quoatation]
+# inputFile: the input matrix file.
+# Merge options: If duplicates exist, merge symbol by taking the MEDIAN, AVERAGE, or MAX.
+# outputFile: the output matrix file
+# Quotation Option. selection "true" or "false". The gene symbols could be in quotations or no quotations.
 drppm -MergeGeneName GSE98638_HCC.TCell.S5063.count_filt1col.txt MAX GSE98638_HCC.TCell.S5063.count_filt1col_max.txt
 
 # drppm -RemoveZeroCountGenes [inputFile] [percentage_zero_cutoff] [outputFile]
