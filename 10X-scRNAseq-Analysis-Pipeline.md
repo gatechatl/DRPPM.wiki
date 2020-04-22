@@ -79,7 +79,7 @@ Step 3 Generate the Seurat Script
 drppm -RunSeuratAnalysisFromCellRanger CellRangerFolder/ 2017_Cell_Liver 2017_Cell_Liver_Seurat human false 1 20000 > 2017_Cell_Liver_Seurat.r
 ```
 ## Example R script
-https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat.r
+[2017_Cell_Liver_Seurat.r](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat.r)
 ## Example output folder
 https://github.com/gatechatl/DRPPM_Example_Input_Output/tree/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat
 
@@ -108,8 +108,10 @@ https://github.com/gatechatl/DRPPM_Example_Input_Output/tree/master/10X-scRNAseq
 
 ## Post processing of the Seurat result
 * Input Files
-https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing/2017_Cell_Liver_TSNE_Res0.3_Per20.txt
-https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing/2017_Cell_Liver_CellsIdentity_Res0.3_Per20.txt
+[2017_Cell_Liver_TSNE_Res0.3_Per20.txt](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing/2017_Cell_Liver_TSNE_Res0.3_Per20.txt)
+
+[2017_Cell_Liver_CellsIdentity_Res0.3_Per20.txt](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing/2017_Cell_Liver_CellsIdentity_Res0.3_Per20.txt)
+
 Step 1 reformat the matrix (step1_clean_quotations.sh)
 ```
 # Remove the quotations from the matrix.
