@@ -107,9 +107,9 @@ https://github.com/gatechatl/DRPPM_Example_Input_Output/tree/master/10X-scRNAseq
 [TSNE Resolution 0.5; Perplexity 100](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/8_2017_Cell_Liver_TSNEPlot_Res0.5_Per100.pdf)
 
 ## Post processing of the Seurat result
-* Input File
-https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing_Res0.3_Per20/2017_Cell_Liver_TSNE_Res0.3_Per20.txt
-
+* Input Files
+https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing/2017_Cell_Liver_TSNE_Res0.3_Per20.txt
+https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing/2017_Cell_Liver_CellsIdentity_Res0.3_Per20.txt
 Step 1 reformat the matrix (step1_clean_quotations.sh)
 ```
 # Remove the quotations from the matrix.
