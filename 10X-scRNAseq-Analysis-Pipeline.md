@@ -166,7 +166,7 @@ drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor 2017_Cell_Liver_TSN
 ## HTML output 
 * TSNE output in HTML
 
-[TSNE HTML](https://htmlpreview.github.io/?2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_Color.txt.html)
+2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_Color.txt.html
 
 ## For additional QC information
 https://f1000research.com/articles/5-2122
