@@ -162,7 +162,7 @@ Step 4 Generate the HTML page
 # [SkipHeaderFlag:true/false]: if true, then the first row will be ignored.
 # [writeNameFlag:true/false]: if true, the name of the node will be appended. We usually set this as false.
 drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_Color.txt 0 1 2 3,4,5 9999 9999 TSNE_1 TSNE_2 Cluster,Color,Opacity Opacity Color 4 true false > 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_Color.txt.html
-
 ```
+
 ## For additional QC information
 https://f1000research.com/articles/5-2122
