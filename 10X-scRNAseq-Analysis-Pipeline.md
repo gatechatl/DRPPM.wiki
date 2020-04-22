@@ -112,11 +112,23 @@ https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq
 
 Step 1 reformat the matrix (step1_clean_quotations.sh)
 ```
-# Remove the quotation from the matrix.
+# Remove the quotations from the matrix.
 # drppm -RemoveQuotations [inputFile] [outputFile]
-
+# [inputFile]: input matrix file
+# [outputFile]: output matrix file
 drppm -RemoveQuotations 2017_Cell_Liver_CellsIdentity_Res0.6_Per20.txt 2017_Cell_Liver_CellsIdentity_Res0.6_Per20_CellsIdentity_quotations.txt
 drppm -RemoveQuotations 2017_Cell_Liver_TSNE_Res0.6_Per20.txt 2017_Cell_Liver_TSNE_Res0.6_Per20_quotation.txt
+```
+
+Step 2 append the TSNE file with the cluster annotation (step2_combine_tsne_cellidentity.sh)
+```
+# Combine the two matrix together based on the gene symbols
+# drppm -CombineTwoMatrixWithMismatch [inputFile1] [inputFile2] [newOutputFile]
+# [inputFile1]: the first matrix
+# [inputFile2]: the second matrix
+# [outputFile]: the combined matrix
+drppm -CombineTwoMatrixWithMismatch 2017_Cell_Liver_TSNE_Res0.6_Per20_quotation.txt 2017_Cell_Liver_CellsIdentity_Res0.6_Per20_CellsIdentity_quotations.txt 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity.txt
+
 ```
 
 ## For additional QC information
