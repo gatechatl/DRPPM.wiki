@@ -102,13 +102,13 @@ https://github.com/gatechatl/DRPPM_Example_Input_Output/tree/master/10X-scRNAseq
 
 [TSNE Resolution 0.2; Perplexity 20](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/8_2017_Cell_Liver_TSNEPlot_Res0.2_Per20.pdf)
 
-[TSNE Resolution 0.6; Perplexity 20](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/8_2017_Cell_Liver_TSNEPlot_Res0.6_Per20.pdf)
+[TSNE Resolution 0.3; Perplexity 20](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/8_2017_Cell_Liver_TSNEPlot_Res0.3_Per20.pdf)
 
 [TSNE Resolution 0.5; Perplexity 100](https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat/8_2017_Cell_Liver_TSNEPlot_Res0.5_Per100.pdf)
 
 ## Post processing of the Seurat result
 * Input File
-https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing_Res0.6_Per20/2017_Cell_Liver_TSNE_Res0.6_Per20.txt
+https://github.com/gatechatl/DRPPM_Example_Input_Output/blob/master/10X-scRNAseq-Analysis-Pipeline/Example_Output/2017_Cell_Liver_Seurat_PostProcessing_Res0.3_Per20/2017_Cell_Liver_TSNE_Res0.3_Per20.txt
 
 Step 1 reformat the matrix (step1_clean_quotations.sh)
 ```
@@ -116,8 +116,8 @@ Step 1 reformat the matrix (step1_clean_quotations.sh)
 # drppm -RemoveQuotations [inputFile] [outputFile]
 # [inputFile]: input matrix file
 # [outputFile]: output matrix file
-drppm -RemoveQuotations 2017_Cell_Liver_CellsIdentity_Res0.6_Per20.txt 2017_Cell_Liver_CellsIdentity_Res0.6_Per20_CellsIdentity_quotations.txt
-drppm -RemoveQuotations 2017_Cell_Liver_TSNE_Res0.6_Per20.txt 2017_Cell_Liver_TSNE_Res0.6_Per20_quotation.txt
+drppm -RemoveQuotations 2017_Cell_Liver_CellsIdentity_Res0.3_Per20.txt 2017_Cell_Liver_CellsIdentity_Res0.3_Per20_CellsIdentity_quotations.txt
+drppm -RemoveQuotations 2017_Cell_Liver_TSNE_Res0.3_Per20.txt 2017_Cell_Liver_TSNE_Res0.3_Per20_quotation.txt
 ```
 
 Step 2 append the TSNE file with the cluster annotation (step2_combine_tsne_cellidentity.sh)
@@ -127,7 +127,7 @@ Step 2 append the TSNE file with the cluster annotation (step2_combine_tsne_cell
 # [inputFile1]: the first matrix
 # [inputFile2]: the second matrix
 # [outputFile]: the combined matrix
-drppm -CombineTwoMatrixWithMismatch 2017_Cell_Liver_TSNE_Res0.6_Per20_quotation.txt 2017_Cell_Liver_CellsIdentity_Res0.6_Per20_CellsIdentity_quotations.txt 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity.txt
+drppm -CombineTwoMatrixWithMismatch 2017_Cell_Liver_TSNE_Res0.3_Per20_quotation.txt 2017_Cell_Liver_CellsIdentity_Res0.3_Per20_CellsIdentity_quotations.txt 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity.txt
 
 ```
 Step 3 append color based on the cluster annotation (step3_append_color.sh)
@@ -137,7 +137,7 @@ Step 3 append color based on the cluster annotation (step3_append_color.sh)
 # [inputMatrixFile]: the matrix containing the TSNE and annotation information
 # [type_index]: the column number where the program will look for the annotation information. The first column from the left is 0.
 # [outputFile]: the output matrix with the appended color
-drppm -AppendColorAsMetaInfo 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity.txt 3 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity_Color.txt
+drppm -AppendColorAsMetaInfo 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity.txt 3 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_Color.txt
 ```
 Step 4 Generate the HTML page
 ```
@@ -158,7 +158,7 @@ Step 4 Generate the HTML page
 # [node_size]: The node size in pixel.
 # [SkipHeaderFlag:true/false]: if true, then the first row will be ignored.
 # [writeNameFlag:true/false]: if true, the name of the node will be appended. We usually set this as false.
-drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity_Color.txt 0 1 2 3,4,5 9999 9999 TSNE_1 TSNE_2 Cluster,Color,Opacity Opacity Color 4 true false > 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity_Color.txt.html
+drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_Color.txt 0 1 2 3,4,5 9999 9999 TSNE_1 TSNE_2 Cluster,Color,Opacity Opacity Color 4 true false > 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_Color.txt.html
 
 ```
 ## For additional QC information
