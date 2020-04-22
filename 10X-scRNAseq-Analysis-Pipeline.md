@@ -130,6 +130,36 @@ Step 2 append the TSNE file with the cluster annotation (step2_combine_tsne_cell
 drppm -CombineTwoMatrixWithMismatch 2017_Cell_Liver_TSNE_Res0.6_Per20_quotation.txt 2017_Cell_Liver_CellsIdentity_Res0.6_Per20_CellsIdentity_quotations.txt 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity.txt
 
 ```
+Step 3 append color based on the cluster annotation (step3_append_color.sh)
+```
+# Append the color information based on the annotation. This will be used to define the color of the node.
+# drppm -AppendColorAsMetaInfo [inputMatrixFile] [type_index] [outputFile]
+# [inputMatrixFile]: the matrix containing the TSNE and annotation information
+# [type_index]: the column number where the program will look for the annotation information. The first column from the left is 0.
+# [outputFile]: the output matrix with the appended color
+drppm -AppendColorAsMetaInfo 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity.txt 3 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity_Color.txt
+```
+Step 4 Generate the HTML page
+```
+# Generate html-javascript file 
+# drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor [inputMatrix] [name_index] [x_axis_index] [y_axis_index] [meta_index] [x_logFC_cutoff] [y_logFC_cutoff] [xaxis_title] [yaxis_title] [meta_title] [color_opacity_name] [color_index_name] [node_size] [SkipHeaderFlag:true/false] [writeNameFlag:true/false]
+# [inputMatrix]: input matrix file
+# [name_index]: the column index with the gene name. First column begins with 0.
+# [x_axis_index]: the column index with the x-axis TSNE value. First column begins with 0.
+# [y_axis_index]: the column index with the y-axis TSNE value. First column begins with 0.
+# [meta_index]: the list of column indices that will be used in the annotation. If more than one indices, they should be separated by comma.
+# [x_logFC_cutoff]: define the x-axis cutoff range to display.
+# [y_logFC_cutoff]: define the y-axis cutoff range to display.
+# [xaxis_title]: the x-axis title name.
+# [yaxis_title]: the y-axis title name.
+# [meta_title]: the list of name for each of the annotation entries. If more than one entry, they should be separated by comma.
+# [color_opacity_name]: The annotation name for the opacity column.
+# [color_index_name]: The annotation name for the column containing the color of the node.
+# [node_size]: The node size in pixel.
+# [SkipHeaderFlag:true/false]: if true, then the first row will be ignored.
+# [writeNameFlag:true/false]: if true, the name of the node will be appended. We usually set this as false.
+drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity_Color.txt 0 1 2 3,4,5 9999 9999 TSNE_1 TSNE_2 Cluster,Color,Opacity Opacity Color 4 true false > 2017_Cell_Liver_TSNE_Res0.6_Per20_CellsIdentity_Color.txt.html
 
+```
 ## For additional QC information
 https://f1000research.com/articles/5-2122
