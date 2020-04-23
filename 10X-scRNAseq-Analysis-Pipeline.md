@@ -146,7 +146,7 @@ Step 4 Generate the HTML page
 ```
 # Generate html-javascript file 
 # drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor [inputMatrix] [name_index] [x_axis_index] [y_axis_index] [meta_index] [x_logFC_cutoff] [y_logFC_cutoff] [xaxis_title] [yaxis_title] [meta_title] [color_opacity_name] [color_index_name] [node_size] [SkipHeaderFlag:true/false] [writeNameFlag:true/false]
-# [inputMatrix]: input matrix file
+# [inputMatrix]: input matrix file from the TSNE with color annotation
 # [name_index]: the column index with the gene name. First column begins with 0.
 # [x_axis_index]: the column index with the x-axis TSNE value. First column begins with 0.
 # [y_axis_index]: the column index with the y-axis TSNE value. First column begins with 0.
@@ -172,13 +172,33 @@ Step 5 Append color based on gene expression or any continuous variable. (step5_
 ```
 # Generate a matrix with appended color based on gene expression or any continuous variable. 
 # drppm -AppendExpressionColorAsMetaData [inputMatrixFile] [geneExpressionMatrix] [geneName] [normalization_factor 0 to 100; recommend 75 or 90] [takeLog boolean] [outputMatrixWithColor]
-# [inputMatrixFile]: 
-# [geneExpressionMatrix]:
-# [geneName]:
-# [normalization_factor 0 to 100; recommend 75 or 90]:
-# [takeLog boolean]:
-# [outputMatrixWithColor]:
+# [inputMatrixFile]: input matrix file containing the TSNE.
+# [geneExpressionMatrix]: the gene expression matrix that contain matching sampleName 
+# [geneName]: the gene of interest
+# [normalization_factor 0 to 100; recommend 75 or 90]: This determines the coloring. 95 sets the 95th percentile as the max color range. This will prevent few outlier from distorting the coloring.
+# [takeLog boolean]: true to take log2.
+# [outputMatrixWithColor]: output the matrix with the appended color information.
 drppm -AppendExpressionColorAsMetaData 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity.txt GSE98638_HCC.TCell.S5063.TPM_filt1col.txt TCF7 95 false 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_TCF7.txt
+
+# Generate html-javascript file; same as previous step
+# drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor [inputMatrix] [name_index] [x_axis_index] [y_axis_index] [meta_index] [x_logFC_cutoff] [y_logFC_cutoff] [xaxis_title] [yaxis_title] [meta_title] [color_opacity_name] [color_index_name] [node_size] [SkipHeaderFlag:true/false] [writeNameFlag:true/false]
+# [inputMatrix]: input matrix file from the TSNE with color annotation
+# [name_index]: the column index with the gene name. First column begins with 0.
+# [x_axis_index]: the column index with the x-axis TSNE value. First column begins with 0.
+# [y_axis_index]: the column index with the y-axis TSNE value. First column begins with 0.
+# [meta_index]: the list of column indices that will be used in the annotation. If more than one indices, they should be separated by comma.
+# [x_logFC_cutoff]: define the x-axis cutoff range to display.
+# [y_logFC_cutoff]: define the y-axis cutoff range to display.
+# [xaxis_title]: the x-axis title name.
+# [yaxis_title]: the y-axis title name.
+# [meta_title]: the list of name for each of the annotation entries. If more than one entry, they should be separated by comma.
+# [color_opacity_name]: The annotation name for the opacity column.
+# [color_index_name]: The annotation name for the column containing the color of the node.
+# [node_size]: The node size in pixel.
+# [SkipHeaderFlag:true/false]: if true, then the first row will be ignored.
+# [writeNameFlag:true/false]: if true, the name of the node will be appended. We usually set this as false.
+drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_TCF7.txt 0 1 2 3,5,6,4 9999 9999 TSNE_1 TSNE_2 Cluster,Expr,Color,Opacity Opacity Color 4 true false > 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_TCF7.txt.html
+
 ```
 
 ## For additional QC information
