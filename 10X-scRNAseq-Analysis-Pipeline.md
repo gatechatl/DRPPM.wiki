@@ -168,5 +168,18 @@ drppm -GenerateScatterPlotJavaScriptUserInputInitializeColor 2017_Cell_Liver_TSN
 
 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_Color.txt.html
 
+Step 5 Append color based on gene expression or any continuous variable. (step5_expr_html.sh) 
+```
+# Generate a matrix with appended color based on gene expression or any continuous variable. 
+# drppm -AppendExpressionColorAsMetaData [inputMatrixFile] [geneExpressionMatrix] [geneName] [normalization_factor 0 to 100; recommend 75 or 90] [takeLog boolean] [outputMatrixWithColor]
+# [inputMatrixFile]: 
+# [geneExpressionMatrix]:
+# [geneName]:
+# [normalization_factor 0 to 100; recommend 75 or 90]:
+# [takeLog boolean]:
+# [outputMatrixWithColor]:
+drppm -AppendExpressionColorAsMetaData 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity.txt GSE98638_HCC.TCell.S5063.TPM_filt1col.txt TCF7 95 false 2017_Cell_Liver_TSNE_Res0.3_Per20_CellsIdentity_TCF7.txt
+```
+
 ## For additional QC information
 https://f1000research.com/articles/5-2122
