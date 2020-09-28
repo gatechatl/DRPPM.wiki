@@ -35,3 +35,18 @@ drppm -bam2fastq  [inputFile] [outputFile]
 # [outputFile] run_conversion.sh
 drppm -bam2fastq bam_2col.lst run_conversion.sh
 ```
+The program will generate a series of shell script containing the following code
+```
+samtools view -u -f 1 -F 12 example.bam -o example.bam_map_map.bam
+samtools view -u -f 4 -F 264 example.bam -o example.bam_unmap_map.bam
+samtools view -u -f 8 -F 260 example.bam -o example.bam_map_unmap.bam
+samtools view -u -f 12 -F 256 example.bam -o example.bam_unmap_unmap.bam
+samtools merge -u example.bam_unmapped.bam example.bam_unmap_map.bam example.bam_map_unmap.bam example.bam_unmap_unmap.bam
+samtools sort -n example.bam_map_map.bam -O bam -o example.bam_mapped.sort.bam -T example.bam_mapped.sort.bam.tmp
+samtools sort -n example.bam_unmapped.bam -O bam -o example.bam_unmapped.sort.bam -T example.bam_unmapped.sort.bam.tmp
+bamToFastq -i example.bam_mapped.sort.bam -fq example.bam_mapped.1.fastq -fq2 example.bam_mapped.2.fastq
+bamToFastq -i example.bam_unmapped.sort.bam -fq example.bam_unmapped.1.fastq -fq2 example.bam_unmapped.2.fastq
+cat example.bam_mapped.1.fastq example.bam_unmapped.1.fastq > example.bam.R1.fastq
+cat example.bam_mapped.2.fastq example.bam_unmapped.2.fastq > example.bam.R2.fastq
+
+```
