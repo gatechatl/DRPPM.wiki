@@ -13,3 +13,18 @@ module load samtools/1.2
 module load bedtools/2.17.0
 
 ```
+
+## Generate a two column bam.lst file
+ls [path to bam files]/*bam > bam.lst
+
+
+Step1 generate a two column bam.lst
+``` 
+drppm -ConvertSTARBamLstTo2CoFileLst [inputFile] [outputFile]
+# [inputFile]: original bam list: bam.lst
+# [outputFile]: output a two column bam list file. Example: bam_2col.lst
+```
+
+Step 2 view and edit the bam.lst to ensure properly named samples.
+
+Step 3 
