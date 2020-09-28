@@ -51,3 +51,6 @@ cat example.bam_mapped.2.fastq example.bam_unmapped.2.fastq > example.bam.R2.fas
 
 ```
 step 4 run the execution file: run_conversion.sh in the cluster.
+
+~/RNASEQ/Tools/bsub_array_for_cmdfile.sh run_conversion.sh -M 32000
+See example of run_conversion.sh here
