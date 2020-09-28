@@ -30,12 +30,12 @@ Step 2 view and edit the bam.lst to ensure properly named samples.
 
 Step 3 setup script for converting bam files to fastq files.
 ```
-drppm -bam2fastq  [inputFile] [outputFile]
+drppm -bam2fastq  [inputFile] [output execution file]
 # [inputFile] Example: bam_2col.lst 
-# [outputFile] run_conversion.sh
+# [output execution file] run_conversion.sh
 drppm -bam2fastq bam_2col.lst run_conversion.sh
 ```
-The program will generate a series of shell script containing the following code
+The program will generate shell scripts with the following code
 ```
 samtools view -u -f 1 -F 12 example.bam -o example.bam_map_map.bam
 samtools view -u -f 4 -F 264 example.bam -o example.bam_unmap_map.bam
@@ -50,3 +50,4 @@ cat example.bam_mapped.1.fastq example.bam_unmapped.1.fastq > example.bam.R1.fas
 cat example.bam_mapped.2.fastq example.bam_unmapped.2.fastq > example.bam.R2.fastq
 
 ```
+step 4 run the execution file: run_conversion.sh in the cluster.
